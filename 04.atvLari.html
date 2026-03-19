@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Professor Automatizado</title>
+</head>
+<body>
+    <form id="formNotas">
+        <input type="number" id="nota1" step="0.1" required>
+        <input type="number" id="nota2" step="0.1" required>
+        <button type="submit">Calcular Média</button>
+    </form>
+    <h2 id="status"></h2>
+
+    <script>
+        const form = document.getElementById("formNotas");
+        const statusDisplay = document.getElementById("status");
+
+        function calcularMedia(n1, n2) {
+            return (n1 + n2) / 2;
+        }
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const nota1 = parseFloat(document.getElementById("nota1").value);
+            const nota2 = parseFloat(document.getElementById("nota2").value);
+            
+            const media = calcularMedia(nota1, nota2);
+
+            if (media >= 7) {
+                statusDisplay.textContent = "Aprovado - Média: " + media;
+                statusDisplay.style.color = "green";
+            } else if (media >= 5 && media < 7) {
+                statusDisplay.textContent = "Recuperação - Média: " + media;
+                statusDisplay.style.color = "orange";
+            } else {
+                statusDisplay.textContent = "Reprovado - Média: " + media;
+                statusDisplay.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Missões do Jogo</title>
+<style>
+    .concluida {
+        text-decoration: line-through;
+        color: gray;
+    }
+</style>
+</head>
+<body>
+    <input type="text" id="novaMissao">
+    <button id="addMissao">Adicionar</button>
+    <ul id="listaMissoes"></ul>
+
+    <script>
+        const btnAdd = document.getElementById("addMissao");
+        const inputMissao = document.getElementById("novaMissao");
+        const lista = document.getElementById("listaMissoes");
+
+        btnAdd.addEventListener("click", function() {
+            const textoMissao = inputMissao.value;
+            if (textoMissao.trim() !== "") {
+                const li = document.createElement("li");
+                li.textContent = textoMissao;
+                
+                li.addEventListener("click", function() {
+                    li.classList.toggle("concluida");
+                });
+
+                lista.appendChild(li);
+                inputMissao.value = "";
+            }
+        });
+    </script>
+</body>
+</html>

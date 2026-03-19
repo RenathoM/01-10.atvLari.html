@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Porteiro Digital</title>
+</head>
+<body>
+    <form id="formEntrada">
+        <input type="number" id="idade" required>
+        <button type="submit">Verificar</button>
+    </form>
+    <h2 id="mensagem"></h2>
+
+    <script>
+        const form = document.getElementById("formEntrada");
+        const inputIdade = document.getElementById("idade");
+        const mensagem = document.getElementById("mensagem");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            let idade = parseInt(inputIdade.value);
+
+            if (idade >= 18) {
+                mensagem.textContent = "Entrada permitida";
+                mensagem.style.color = "green";
+            } else {
+                mensagem.textContent = "Entrada proibida";
+                mensagem.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html>

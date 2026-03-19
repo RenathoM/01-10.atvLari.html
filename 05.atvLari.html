@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de Tabuada</title>
+</head>
+<body>
+    <input type="number" id="numeroTabuada">
+    <button id="gerar">Gerar Tabuada</button>
+    <ul id="listaTabuada"></ul>
+
+    <script>
+        const btnGerar = document.getElementById("gerar");
+        const inputNum = document.getElementById("numeroTabuada");
+        const lista = document.getElementById("listaTabuada");
+
+        function criarTabuada(num) {
+            lista.innerHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                const li = document.createElement("li");
+                li.textContent = num + " x " + i + " = " + (num * i);
+                lista.appendChild(li);
+            }
+        }
+
+        btnGerar.addEventListener("click", function() {
+            const numero = parseInt(inputNum.value);
+            if (!isNaN(numero)) {
+                criarTabuada(numero);
+            }
+        });
+    </script>
+</body>
+</html>

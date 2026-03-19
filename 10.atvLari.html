@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cadastro Completo</title>
+<style>
+    .erro { color: red; font-size: 12px; display: block; margin-bottom: 10px; }
+    .sucesso { color: green; font-size: 18px; display: none; }
+</style>
+</head>
+<body>
+    <h2 id="msgSucesso" class="sucesso">Cadastro realizado com sucesso!</h2>
+    <form id="formCompleto">
+        <label>Nome:</label>
+        <input type="text" id="nomeCad">
+        <span id="errNome" class="erro"></span>
+
+        <label>Email:</label>
+        <input type="email" id="emailCad">
+        <span id="errEmail" class="erro"></span>
+
+        <label>Idade:</label>
+        <input type="number" id="idadeCad">
+        <span id="errIdade" class="erro"></span>
+
+        <label>Senha:</label>
+        <input type="password" id="senhaCad">
+        <span id="errSenha" class="erro"></span>
+
+        <label>Confirmar Senha:</label>
+        <input type="password" id="confSenhaCad">
+        <span id="errConfSenha" class="erro"></span>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <script>
+        const formCompleto = document.getElementById("formCompleto");
+        
+        function limparErros() {
+            document.getElementById("errNome").textContent = "";
+            document.getElementById("errEmail").textContent = "";
+            document.getElementById("errIdade").textContent = "";
+            document.getElementById("errSenha").textContent = "";
+            document.getElementById("errConfSenha").textContent = "";
+        }
+
+        formCompleto.addEventListener("submit", function(e) {
+            e.preventDefault();
+            limparErros();
+            let valido = true;
+
+            const nome = document.getElementById("nomeCad").value.trim();
+            const email = document.getElementById("emailCad").value.trim();
+            const idade = document.getElementById("idadeCad").value;
+            const senha = document.getElementById("senhaCad").value;
+            const confSenha = document.getElementById("confSenhaCad").value;
+
+            if (nome === "") {
+                document.getElementById("errNome").textContent = "Nome obrigatório.";
+                valido = false;
+            }
+            if (email === "") {
+                document.getElementById("errEmail").textContent = "Email obrigatório.";
+                valido = false;
+            }
+            if (idade === "" || parseInt(idade) < 18) {
+                document.getElementById("errIdade").textContent = "Deve ter 18 anos ou mais.";
+                valido = false;
+            }
+            if (senha.length < 8) {
+                document.getElementById("errSenha").textContent = "A senha deve ter no mínimo 8 caracteres.";
+                valido = false;
+            }
+            if (senha !== confSenha || confSenha === "") {
+                document.getElementById("errConfSenha").textContent = "As senhas não coincidem.";
+                valido = false;
+            }
+
+            if (valido) {
+                document.getElementById("msgSucesso").style.display = "block";
+                formCompleto.reset();
+            } else {
+                document.getElementById("msgSucesso").style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Votação</title>
+</head>
+<body>
+    <button id="btnA">Candidato A</button> <span id="votosA">0</span><br><br>
+    <button id="btnB">Candidato B</button> <span id="votosB">0</span><br><br>
+    <button id="btnC">Candidato C</button> <span id="votosC">0</span><br><br>
+    <h2 id="vencedor"></h2>
+
+    <script>
+        let vA = 0;
+        let vB = 0;
+        let vC = 0;
+
+        const displayA = document.getElementById("votosA");
+        const displayB = document.getElementById("votosB");
+        const displayC = document.getElementById("votosC");
+        const displayVencedor = document.getElementById("vencedor");
+
+        function atualizarVencedor() {
+            if (vA > vB && vA > vC) displayVencedor.textContent = "Candidato A está ganhando!";
+            else if (vB > vA && vB > vC) displayVencedor.textContent = "Candidato B está ganhando!";
+            else if (vC > vA && vC > vB) displayVencedor.textContent = "Candidato C está ganhando!";
+            else displayVencedor.textContent = "Empate no momento!";
+        }
+
+        document.getElementById("btnA").addEventListener("click", function() {
+            vA++;
+            displayA.textContent = vA;
+            atualizarVencedor();
+        });
+
+        document.getElementById("btnB").addEventListener("click", function() {
+            vB++;
+            displayB.textContent = vB;
+            atualizarVencedor();
+        });
+
+        document.getElementById("btnC").addEventListener("click", function() {
+            vC++;
+            displayC.textContent = vC;
+            atualizarVencedor();
+        });
+    </script>
+</body>
+</html>

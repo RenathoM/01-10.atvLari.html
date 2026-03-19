@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora da Oficina</title>
+</head>
+<body>
+    <form id="calcForm">
+        <input type="number" id="num1" required>
+        <select id="operacao">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+        <input type="number" id="num2" required>
+        <button type="submit">Calcular</button>
+    </form>
+    <h3 id="resultado"></h3>
+
+    <script>
+        const form = document.getElementById("calcForm");
+        const resultadoDisplay = document.getElementById("resultado");
+
+        function calcular(n1, n2, op) {
+            if (op === "+") return n1 + n2;
+            if (op === "-") return n1 - n2;
+            if (op === "*") return n1 * n2;
+            if (op === "/") return n1 / n2;
+        }
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const n1 = parseFloat(document.getElementById("num1").value);
+            const n2 = parseFloat(document.getElementById("num2").value);
+            const op = document.getElementById("operacao").value;
+            
+            const total = calcular(n1, n2, op);
+            resultadoDisplay.textContent = "Resultado: " + total;
+        });
+    </script>
+</body>
+</html>

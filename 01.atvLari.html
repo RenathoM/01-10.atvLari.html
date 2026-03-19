@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Contador de Visitantes</title>
+</head>
+<body>
+    <button id="btnGostei">Gostei 👍</button>
+    <p id="displayCliques">Total de cliques: 0</p>
+
+    <script>
+        let totalCliques = 0;
+        const botao = document.querySelector("#btnGostei");
+        const textoCliques = document.querySelector("#displayCliques");
+
+        botao.addEventListener("click", function() {
+            totalCliques++;
+            textoCliques.textContent = "Total de cliques: " + totalCliques;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Adivinhação</title>
+</head>
+<body>
+    <input type="number" id="palpite">
+    <button id="btnTentar">Tentar</button>
+    <button id="btnReiniciar" style="display: none;">Reiniciar Jogo</button>
+    <h3 id="dica"></h3>
+    <p id="tentativasText">Tentativas: 0</p>
+    <ul id="historico"></ul>
+
+    <script>
+        let numeroSecreto = Math.floor(Math.random() * 20) + 1;
+        let tentativas = 0;
+        
+        const inputPalpite = document.getElementById("palpite");
+        const btnTentar = document.getElementById("btnTentar");
+        const btnReiniciar = document.getElementById("btnReiniciar");
+        const dica = document.getElementById("dica");
+        const tentativasText = document.getElementById("tentativasText");
+        const historico = document.getElementById("historico");
+
+        function registrarTentativa(valor) {
+            const li = document.createElement("li");
+            li.textContent = valor;
+            historico.appendChild(li);
+        }
+
+        btnTentar.addEventListener("click", function() {
+            let palpite = parseInt(inputPalpite.value);
+            tentativas++;
+            tentativasText.textContent = "Tentativas: " + tentativas;
+            registrarTentativa(palpite);
+
+            if (palpite === numeroSecreto) {
+                dica.textContent = "Acertou!";
+                btnTentar.style.display = "none";
+                btnReiniciar.style.display = "inline";
+            } else if (palpite > numeroSecreto) {
+                dica.textContent = "Muito alto";
+            } else {
+                dica.textContent = "Muito baixo";
+            }
+        });
+
+        btnReiniciar.addEventListener("click", function() {
+            numeroSecreto = Math.floor(Math.random() * 20) + 1;
+            tentativas = 0;
+            tentativasText.textContent = "Tentativas: 0";
+            dica.textContent = "";
+            btnTentar.style.display = "inline";
+            btnReiniciar.style.display = "none";
+            inputPalpite.value = "";
+            
+            while (historico.firstChild) {
+                historico.removeChild(historico.firstChild);
+            }
+        });
+    </script>
+</body>
+</html>
